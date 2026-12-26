@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Islamic Certificate Generator | Quran, Hifz, Nikah, Madrasa</title>
+<meta name="description" content="Create beautiful Islamic certificates online. Quran completion, Hifz, Nikah marriage and Madrasa certificates. Download PNG image free.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Georgia,serif}
+body{background:#04150f;color:#fff;padding:25px 4%}
+h1{text-align:center;font-family:Arial}
+.sub{text-align:center;color:#bbf7d0;font-family:Arial;margin:10px 0 25px}
+.layout{display:grid;grid-template-columns:340px 1fr;gap:25px;max-width:1300px;margin:auto}
+.panel{background:#06231a;border:1px solid #14532d;border-radius:18px;padding:22px;font-family:Arial}
+label{font-weight:bold;display:block;margin-top:14px}
+input,select{width:100%;padding:12px;margin-top:6px;border-radius:9px;border:1px solid #166534;background:#02120c;color:#fff}
+button{width:100%;padding:15px;border:0;border-radius:11px;background:#d4af37;color:#111;font-weight:900;margin-top:20px;cursor:pointer;font-size:16px}
+button.green{background:#00a651;color:#fff}
+.preview{overflow:auto;padding:10px}
+#cert{width:1100px;height:780px;margin:auto;background:linear-gradient(135deg,#fffdf2,#fef9e7);color:#123524;position:relative;padding:48px 75px;text-align:center;border:16px solid #065f46;outline:5px solid #d4af37;outline-offset:-30px}
+#cert:before{content:"☪";position:absolute;top:28px;left:50%;transform:translateX(-50%);font-size:48px;color:#d4af37}
+.bismillah{margin-top:42px;font-size:26px;color:#065f46}
+.school{letter-spacing:4px;font-family:Arial;font-weight:bold;color:#92700c;text-transform:uppercase;margin-top:12px}
+.title{font-size:56px;margin:14px 0 4px;color:#065f46;line-height:1.1}
+.line{width:240px;height:4px;background:#d4af37;margin:16px auto}
+.present{font-family:Arial;color:#475569;font-size:18px}
+.name{font-size:54px;font-style:italic;color:#0b3d2e;margin:14px 0;border-bottom:2px solid #d4af37;display:inline-block;padding:0 35px 8px;min-width:560px}
+.course{font-size:28px;margin:13px 0;color:#065f46}
+.desc{font-family:Arial;color:#475569;max-width:800px;margin:auto;line-height:1.65}
+.bottom{display:flex;justify-content:space-between;align-items:flex-end;margin-top:48px;font-family:Arial}
+.sign{width:245px;border-top:2px solid #065f46;padding-top:8px}
+.seal{width:118px;height:118px;border-radius:50%;background:radial-gradient(circle,#ffe082,#d4af37);border:4px dashed #92700c;display:flex;align-items:center;justify-content:center;font-weight:900;color:#5c4700;text-align:center;font-size:14px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<h1>Islamic Certificate Generator</h1>
+<p class="sub">Quran Completion, Hifz, Nikah and Madrasa certificates. Download PNG image to phone.</p>
+<div class="layout">
+<div class="panel">
+<label>Certificate Type</label>
+<select id="type" onchange="setType()">
+<option value="quran">Quran Completion</option>
+<option value="hifz">Hifz Memorization</option>
+<option value="nikah">Nikah Marriage</option>
+<option value="madrasa">Madrasa Completion</option>
+</select>
+<label>Madrasa / Masjid / School Name</label><input id="school" value="Al-Noor Madrasa" oninput="update()">
+<label>Student / Couple Name</label><input id="name" value="Fatima Ahmed" oninput="update()">
+<label>Achievement</label><input id="course" value="Completion of the Holy Quran" oninput="update()">
+<label>Description</label><input id="desc" value="May Allah bless this achievement, increase knowledge, and make the Quran a light in this life and the hereafter." oninput="update()">
+<label>Date</label><input id="date" type="date" oninput="update()">
+<label>Teacher / Imam / Director</label><input id="signer" value="Imam / Teacher" oninput="update()">
+<label>Style</label>
+<select id="style" onchange="changeStyle()">
+<option value="emerald">Emerald Gold</option>
+<option value="black">Black Gold Luxury</option>
+<option value="white">White Gold</option>
+<option value="blue">Royal Blue Gold</option>
+</select>
+<button onclick="downloadPNG()">Download Certificate PNG</button>
+<button class="green" onclick="window.print()">Print / Save PDF</button>
+<p style="margin-top:15px;color:#bbf7d0">Premium: add logo, bulk student names, remove branding.</p>
+</div>
+<div class="preview">
+<div id="cert">
+<div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+<div class="school" id="pSchool">Al-Noor Madrasa</div>
+<div class="title" id="pTitle">Certificate of Quran Completion</div>
+<div class="line"></div>
+<div class="present">This certificate is proudly presented to</div>
+<div class="name" id="pName">Fatima Ahmed</div>
+<div class="present">for successfully completing</div>
+<div class="course" id="pCourse">Completion of the Holy Quran</div>
+<p class="desc" id="pDesc"></p>
+<div class="bottom">
+<div class="sign"><b id="pDate"></b><br>Date</div>
+<div class="seal">OFFICIAL<br>SEAL</div>
+<div class="sign"><b id="pSigner"></b><br>Signature</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+document.getElementById('date').value=new Date().toISOString().slice(0,10);
+function setType(){
+let t=type.value;
+if(t=='quran'){pTitle.innerText='Certificate of Quran Completion';course.value='Completion of the Holy Quran'}
+if(t=='hifz'){pTitle.innerText='Certificate of Hifz Memorization';course.value='Memorization of the Holy Quran'}
+if(t=='nikah'){pTitle.innerText='Nikah Marriage Certificate';course.value='Marriage According to Islamic Shariah';desc.value='May Allah bless this union with love, mercy, peace and righteous offspring.'}
+if(t=='madrasa'){pTitle.innerText='Madrasa Completion Certificate';course.value='Islamic Studies Program'}
+update();
+}
+function update(){
+pSchool.innerText=school.value;pName.innerText=name.value||'Student Name';
+pCourse.innerText=course.value;pDesc.innerText=desc.value;pSigner.innerText=signer.value;
+pDate.innerText=new Date(date.value).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+}
+function changeStyle(){
+let c=document.getElementById('cert'),s=style.value;
+if(s=='emerald'){c.style.background='linear-gradient(135deg,#fffdf2,#fef9e7)';c.style.borderColor='#065f46';c.style.color='#123524'}
+if(s=='black'){c.style.background='linear-gradient(135deg,#111827,#000)';c.style.borderColor='#d4af37';c.style.color='#fff'}
+if(s=='white'){c.style.background='#ffffff';c.style.borderColor='#d4af37';c.style.color='#123524'}
+if(s=='blue'){c.style.background='linear-gradient(135deg,#eff6ff,#dbeafe)';c.style.borderColor='#1e3a8a';c.style.color='#172554'}
+}
+async function downloadPNG(){
+let canvas=await html2canvas(document.getElementById('cert'),{scale:2,useCORS:true});
+let a=document.createElement('a');
+a.download=(name.value||'islamic')+'-certificate.png';
+a.href=canvas.toDataURL('image/png');a.click();
+}
+update();
+</script>
+</body>
+</html>
